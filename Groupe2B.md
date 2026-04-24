@@ -74,7 +74,6 @@ La vitesse est récupérée depuis le vélo via BFREE et envoyée sur un canal M
 
 Les données suivantes sont récupérées via Arduino :
 - Authentification RFID  
-- Vitesse  
 - Rythme cardiaque  
 - SpO2  
 - Température  
