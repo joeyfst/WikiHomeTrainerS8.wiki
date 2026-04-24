@@ -64,6 +64,7 @@ Les premiers composants essentiels de notre système sont les deux cartes Arduin
 <img width="419" height="333" alt="arduino" src="https://github.com/user-attachments/assets/6845540b-e354-469c-8416-ffc449c108d3" />
 
 Evidemment, nous avions également un Raspberry Pi qui hébergeait notre jeu et notre système Node-RED, sous la forme d'un serveur local.
+
 <img width="256" height="256" alt="boitier-officiel-pour-raspberry-pi-4" src="https://github.com/user-attachments/assets/fbda5837-062b-4134-8d95-aa5b985517bf" />
 
 ### Capteurs
