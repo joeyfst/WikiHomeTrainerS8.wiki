@@ -29,7 +29,7 @@ L’utilisateur avance dans le jeu en pédalant et doit éviter des obstacles en
 * **1 PC** (pour l'affichage du jeu et du dashboard)
 * **1 Raspberry Pi** (pour héberger le broker MQTT et Node-RED)
 * **1 Vélo avec connectivité Bluetooth** (protocole BFREE)
-* **Microcontrôleur & Capteurs**
+* **Microcontrôleurs (2 cartes Arduino R4 Wifi) & Capteurs**
 
 #### Procédure d'installation
 
