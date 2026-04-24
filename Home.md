@@ -40,5 +40,5 @@ L’utilisateur avance dans le jeu en pédalant et doit éviter des obstacles en
    - Importez le flux JSON (dans le repository) dans **Node-RED**.
    - Assurez-vous que votre broker [MQTT (Mosquitto)](https://randomnerdtutorials.com/how-to-install-mosquitto-broker-on-raspberry-pi/) est actif sur le Raspberry Pi et que [Node-RED est installé sur le Raspberry Pi](https://randomnerdtutorials.com/getting-started-node-red-raspberry-pi/).
 5. **Frontend :** Clonez les dépôts du [Dashboard](https://github.com/AlexDesout/homeTrainerDashboard) et du [Jeu](https://github.com/AlexDesout/homeTrainerGame) sur votre PC local.
-6. Vers l'infini et l'au delà 
+6. Vers l'infini et l'au-delà 🚀
 ---
