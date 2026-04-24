@@ -1,15 +1,6 @@
 # 🚴‍♂️ HomeTrainer
 
-![Aperçu du prototype](./images/preview.jpg)
-
-> **Description courte :**  
-> Le **HomeTrainer** est un système interactif qui utilise un vélo connecté pour contrôler un jeu vidéo en temps réel, où l’utilisateur doit pédaler et éviter des obstacles.
-
----
-
-## 📌 Project Overview
-
-### 🔍 Description globale
+### Description globale
 
 Le projet **HomeTrainer** transforme un vélo classique en contrôleur de jeu interactif.  
 Les données générées par le pédalage (vitesse, cadence, etc.) sont récupérées par un microcontrôleur puis envoyées à une interface de jeu.
@@ -18,7 +9,7 @@ L’utilisateur avance dans le jeu en pédalant et doit éviter des obstacles en
 
 ---
 
-### 🖼 Powerpoint de présentation
+### Powerpoint de présentation
 
 [Lien de la présentation](https://canva.link/y79jr9ryam9y9su)
 
@@ -28,10 +19,25 @@ L’utilisateur avance dans le jeu en pédalant et doit éviter des obstacles en
 
 [Seconde vidéo de présentation](https://drive.google.com/file/d/1szg4Y__xUZ-3eXhnw4vHe5r1RN4BGS06/view?usp=sharing)
 
-### 🧩 Architecture du système
+---
 
-<img width="720" height="480" alt="global" src="https://github.com/user-attachments/assets/717b8d92-4fba-4237-a58c-bede7899a8d7" />
+### Faire fonctionner le système
 
-Vélo → Capteurs → Microcontrôleur → MQTT → Node-RED
+**_L'ensemble des ressources sont présentes dans le repository de ce projet, ou sont des projets externes à cloner et à lancer en local_**
 
+#### Matériel requis
+* **1 PC** (pour l'affichage du jeu et du dashboard)
+* **1 Raspberry Pi** (pour héberger le broker MQTT et Node-RED)
+* **1 Vélo avec connectivité Bluetooth** (protocole BFREE)
+* **Microcontrôleur & Capteurs**
+
+#### Procédure d'installation
+
+1. **Branchements :** Reproduisez les branchements électroniques détaillés sur la page [Wiki groupe 2A](https://github.com/joeyfst/WikiHomeTrainerS8/wiki/Groupe-2A).
+2. **Arduino :** Copiez le code source Arduino (dans le repository) sur votre microcontrôleur.
+3. **Logiciel Bfree :** Installez et lancez l'application [Bfree](https://github.com/bfree-trainer/bfree) pour assurer la liaison Bluetooth entre le vélo et le système.Bien penser à mettre la valeur **_'homeTrainerCastres/groupe2B/speed'_** pour la valeur **publishMessage**
+4. **Backend :** - Importez le flux JSON (dans le repository) dans **Node-RED**.
+   - Assurez-vous que votre broker [MQTT (Mosquitto)](https://randomnerdtutorials.com/how-to-install-mosquitto-broker-on-raspberry-pi/) est actif sur le Raspberry Pi et que [Node-RED est installé sur le Raspberry Pi](https://randomnerdtutorials.com/getting-started-node-red-raspberry-pi/).
+5. **Frontend :** Clonez les dépôts du [Dashboard](https://github.com/AlexDesout/homeTrainerDashboard) et du [Jeu](https://github.com/AlexDesout/homeTrainerGame) sur votre PC local.
+6. Vers l'infini et l'au delà 
 ---
