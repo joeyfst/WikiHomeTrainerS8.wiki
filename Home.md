@@ -2,10 +2,10 @@
 
 ### Description globale
 
-Le projet **HomeTrainer** utilise un vélo comme contrôleur afin de diriger un personnage dans un jeu.  
-Les données récoltées lors du pédalage sur le vélo (vitesse, gyroscope) et l'utilisateur (fréquence cardiaque, spo2, température) sont récupérées par des microcontrôleurs puis envoyées à l'interface de jeu.
+Le projet **HomeTrainer** est un jeu vidéo qui a pour but d'inciter des étudiants à réaliser une activité sportive pour leur santé de manière ludique. Pour cela, il utilise un véritable vélo comme contrôleur dont la vitesse de pédalage et l'angle du guidon permettent de contrôler le vélo dans le jeu. Pendant la session de jeu, la fréquence cardiaque, la concentration d'oxygène dans le sang et la température sont prélevées afin de montrer au joueur les efforts physiques réalisés.
 
-L’utilisateur avance dans le jeu en pédalant et doit éviter des obstacles en temps réel, tout en amassant des points en récoltants des pièces et des étoiles.
+
+Au sein du jeu, l’utilisateur avance en pédalant et doit éviter des obstacles en temps réel, tout en amassant des points en récoltants des pièces et des étoiles.
 
 ---
 
