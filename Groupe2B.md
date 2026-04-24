@@ -1,9 +1,5 @@
 # 🚴‍♂️ Groupe2B
 
-![Aperçu du prototype](./images/preview.jpg)
-
----
-
 ## Description globale
 
 Le travail réalisé par le sous-groupe B consistait à récupérer et exploiter les données émises par le vélo.
@@ -139,7 +135,15 @@ Le fonctionnement est identique pour tous les envois :
 
 ## 📸 Résultats
 
-![Gameplay](./images/result1.jpg)  
-![Setup](./images/result2.jpg)
+<img width="839" height="477" alt="dashboard" src="https://github.com/user-attachments/assets/cc6081c2-f7a8-4a57-8ae3-90a236f30b23" />
+
+Le dashboard
+
+<br>
+
+<img width="720" height="480" alt="game" src="https://github.com/user-attachments/assets/b5183402-5987-4afc-b08d-ec0d1117f8ab" />
+
+Le jeu
+
 
 ---
