@@ -2,7 +2,7 @@ Le travail réalisé par le sous-groupe A consistait à monter les capteurs util
 - Une première carte Arduino, fixé sur le dessus du guidon, auquel sont liés un capteur RFID et un gyroscope.
 - Une seconde carte Arduino, fixé en dessous du guidon, relié à un oxymètre de pouls sur le manche droit du guidon, prélevant le rythme cardiaque et la concentration en oxygène du sang.
 
-<img width="ç80" height="960" alt="IMG_7693" src="https://github.com/user-attachments/assets/58c9c5f3-7b7c-4d52-a90f-afaaa083049f" />
+<img width="980" height="960" alt="IMG_7693" src="https://github.com/user-attachments/assets/58c9c5f3-7b7c-4d52-a90f-afaaa083049f" />
 
 ## Aperçu
 
@@ -30,26 +30,20 @@ L’installation de Node-RED se fait à partir de ce lien : [installation de Nod
 
 Pour uploader notre code Arduino sur les cartes, nous utilisons l'[IDE Arduino](https://www.arduino.cc/en/software/) qui permet d'éditer du code, d'installer des librairies et d'uploader le code très facilement. L'installation de l'IDE se fait directement depuis la page du site. 
 Les librairies que nous avons utilisées sont les suivantes : 
+
 - Système Arduino RFID : 
 
 arduino/arduinoMqttClient
-
 knolleary/PubSubClient
-
 arduino/ArduinoBLE
-
 mbed-syundo0730/I2Cdev
-
 electroniccats/MPU6050
-
 miguelbalboa/MFRC522
 
 - Système Arduino SPO2 : 
 
 arduino/arduinoMqttClient
-
 knolleary/PubSubClient
-
 dfrobot/DFRobot_BloodOxygen_S
 
 Enfin, nous utilisons l'application mobile MicroBlue afin de nous connecter en bluetooth à notre carte Arduino, pour lui envoyer la position du joystick. L'application est gratuite et trouvable facilement sur l'Android Store.
