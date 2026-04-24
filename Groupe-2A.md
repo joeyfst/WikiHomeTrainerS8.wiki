@@ -84,11 +84,12 @@ Notre dernier capteur est l'oxymètre de pouls [MAX30102](https://www.dfrobot.co
 
 ### Autres composants
 
-2 grandes breadboards afin de faire tous les branchements entre capteurs et cartes Arduino.
+* 2 grandes breadboards afin de faire tous les branchements entre capteurs et cartes Arduino.
 
 <img width="409" height="367" alt="breadboard" src="https://github.com/user-attachments/assets/f70a9c6b-fa9e-4402-b5f4-8c5719d64cb7" />
 
-Un smartphone permettant d'installer l'application
+
+* Un smartphone permettant d'installer l'application MicroBlue
 
 ## Circuits électriques
 
