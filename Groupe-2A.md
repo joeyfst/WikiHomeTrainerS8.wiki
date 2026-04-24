@@ -93,6 +93,10 @@ Notre dernier capteur est l'oxymètre de pouls [MAX30102](https://www.dfrobot.co
 
 ## Circuits électriques
 
+Circuit du système avec capteur SPO2 : 
+<img width="3000" height="3368" alt="circuit_image" src="https://github.com/user-attachments/assets/1dfc1b73-e3a7-415b-9c4f-4714d93e0fb7" />
+
+
 ## Explications sur le code
 
 Les codes sources de nos circuits se trouvent dans le dossier /arduino de ce dépôt Github. 
