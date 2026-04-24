@@ -18,6 +18,15 @@ L’utilisateur avance dans le jeu en pédalant et doit éviter des obstacles en
 
 ---
 
+### 🖼 Powerpoint de présentation
+
+[Lien de la présentation](https://canva.link/y79jr9ryam9y9su)
+
+### Vidéos de démonstration
+
+[Première vidéo de présentation](https://drive.google.com/file/d/1LEE1j-MH5IKfh5TVkUq4-2Ccnt9KHJ6D/view?usp=sharing)
+[Seconde vidéo de présentation](https://drive.google.com/file/d/1szg4Y__xUZ-3eXhnw4vHe5r1RN4BGS06/view?usp=sharing)
+
 ### 🧩 Architecture du système
 
 <img width="720" height="480" alt="global" src="https://github.com/user-attachments/assets/717b8d92-4fba-4237-a58c-bede7899a8d7" />
