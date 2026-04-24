@@ -93,8 +93,13 @@ Notre dernier capteur est l'oxymètre de pouls [MAX30102](https://www.dfrobot.co
 
 ## Circuits électriques
 
+Circuit du système avec capteurs RFID et gyroscope : 
+
+<img width="1000" height="800" alt="Circuit_1" src="https://github.com/user-attachments/assets/e0e35487-9b96-4b56-bf8c-6ae1b09dd3b4" />
+
+
 Circuit du système avec capteur SPO2 : 
-<img width="800" height="800" alt="circuit_image" src="https://github.com/user-attachments/assets/1dfc1b73-e3a7-415b-9c4f-4714d93e0fb7" />
+<img width="800" height="800" alt="Circuit_2" src="https://github.com/user-attachments/assets/1dfc1b73-e3a7-415b-9c4f-4714d93e0fb7" />
 
 
 ## Explications sur le code
