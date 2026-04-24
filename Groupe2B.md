@@ -1,96 +1,64 @@
-Le travail réalisé par le sous-groupe B consistait à récupérer les données émises par le vélo. Le vélo envoie des données à l'application BFREE via Bluetooth. BFREE traite les données et les envoies via MQTT à Node-RED : 
-- Une première carte Arduino, fixé sur le dessus du guidon, auquel sont liés un capteur RFID et un gyroscope.
-- Une seconde carte Arduino, fixé en dessous du guidon, relié à un oxymètre de pouls sur le manche droit du guidon, prélevant le rythme cardiaque et la concentration en oxygène du sang.
+Le travail réalisé par le sous-groupe B consistait à récupérer les données émises par le vélo. Le vélo envoie des données à l'application BFREE via Bluetooth. BFREE traite les données et les envoies via MQTT à Node-RED. Ensuite Node-RED traite les différentes données reçues en les envoyants au jeu et au dashboard
+## 🔄 Le flow Node-RED
 
-<img width="1480" height="660" alt="IMG_7693" src="https://github.com/user-attachments/assets/58c9c5f3-7b7c-4d52-a90f-afaaa083049f" />
 
-## Aperçu
+<img width="600" height="550" alt="nodered" src="https://github.com/user-attachments/assets/6934eb00-7e27-4e93-89fc-4a74416f8b0f" />
 
-Le principe de notre montage est de créer un système d'authentification à l'aide du capteur RFID, pour ensuite envoyer nos données à notre Node-RED via MQTT. Ainsi, lors du démarrage de notre premier système comprenant le lecteur RFID, rien ne se passe. C'est lorsqu'une puce RFID est captée par le capteur que les données du gyroscope sont envoyées à Node-RED.
-Ce système dispose également d'un callback MQTT, qui permet de se déconnecter. Lorsqu'un bouton est cliqué sur l'interface utilisateur, l'utilisateur se retrouve déconnecté, et notre système cesse d'envoyer les données du gyroscope à Node-RED. Il faut aller se reconnecter en utilisant une puce RFID pour retourner à l'état connecté, etc.
-Ci-contre un schéma explicatif du fonctionnement de ce système : 
+Le flow agit comme une passerelle de données entre les capteurs et les interfaces :
 
-<img width="512" height="471" alt="schéma-montage" src="https://github.com/user-attachments/assets/17f3b200-b27d-47d8-a0ca-2c3e44553e3b" />
+* **Authentification (`login`)** : Gère les droits d'accès au système.
+* **Contrôle du jeu (`angle` & `speed`)** : Traduit les mouvements du vélo (inclinaison et pédalage) en commandes temps réel via **WebSockets**.
+* **Monitoring Santé (`bpm`, `spO2`, `temperature`)** : Centralise les données biométriques reçues en **MQTT** pour l'affichage sur le Dashboard.
 
-Pour offrir un contrôleur alternatif au gyroscope du guidon, nous avons également relié un joystick depuis l'application MicroBlue, qui permet de contrôler la direction que prend notre vélo sur le jeu. Comme la carte Arduino R4 Wifi dispose de la technologie Bluetooth, nous utilisons cette application pour nous connecter à ce système, ce qui nous permet de recevoir les données du gyroscope en Bluetooth, et de les envoyer par MQTT.
+---
 
-Pour notre second système, incluant l'oxymètre de pouls (SPO2), comme le capteur n'est pas monté sur le même système que le capteur RFID, les données sont envoyées en continu à Node-RED, qui s'occupe de les afficher sur l'interface uniquement lorsqu'un utilisateur est connecté. Les données envoyées sont le rythme cardiaque, la concentration en oxygène dans le sang et la température.
+## 💻 Explications sur le code
 
-## Prérequis
+### 🔑 Parties importantes
 
-Pour faire fonctionner le projet, nous utilisons le protocole MQTT couplé à Node-RED. Il s’agit d’un protocole d’échange de données simple d’utilisation qui permet à un client de communiquer directement à un serveur et de lui envoyer des données. Le serveur peut filtrer les messages reçus par topic, des sujets qui cloisonnent les données et séparant leur utilisation. Ce protocole est utilisé sur nos deux systèmes Arduino.
+- **Acquisition des données (vélo) :**  
+  La vitesse est récupérée depuis le vélo via BFREE et est envoyée sur un canal MQTTcau format JSON
+<img width="960" height="319" alt="speed" src="https://github.com/user-attachments/assets/2d28090e-82de-4302-9053-b175eb221784" />
 
-Ci-joint un [article clair](https://randomnerdtutorials.com/what-is-mqtt-and-how-it-works/) sur le fonctionnement de MQTT.
+- **Acquisition des données (capteurs) :**  
+  L'authentification RFID, la vitesse, le rythme cardiaque, La concentration d'oxygène dans le sang (Sp02) et la température sont récupérées via les capteurs sur la carte Arduino et ensuite envoyées à Node-RED
 
-Dans notre cas, le client sera notre arduino et le serveur sera le serveur Node-RED hébergé sur le Raspberry Pi.
+- **Envoi MQTT :**  
+  Les différentes données sont ensuite envoyées à Node-RED en MQTT ou en websocket
 
-Node-RED est une application web légère permettant de créer facilement des flows. Basée sur le protocole MQTT, elle permet d’associer facilement des données d’entrées à des actions. Les flows ainsi créés sont basés sur des nœuds, que la communauté active de Node-RED a contribué à étendre, ce qui donne aujourd’hui une très grande variété d’utilisation à cette application.
+- **Traitement côté Node-RED :** Conversion des données en valeurs exploitables pour le jeu.
 
-L’installation de Node-RED se fait à partir de ce lien : [installation de Node-RED sur un Raspberry Pi](https://randomnerdtutorials.com/getting-started-node-red-raspberry-pi/)
+<img width="777" height="491" alt="users" src="https://github.com/user-attachments/assets/09af0051-a523-43ae-8db2-35abed07bbf9" />
+  
+  
+  La connexion fonctionne sous forme de whitelist : les identifiants valides sont stockés dans un tableau. Lorsque l'on authentifie son badge, on vérifie s'il est contenu dans ce tableau. Si c'est le cas, on transmet l'autorisation d'utilisation du HomeTrainer à tous les sites web.
 
-Pour uploader notre code Arduino sur les cartes, nous utilisons l'[IDE Arduino](https://www.arduino.cc/en/software/) qui permet d'éditer du code, d'installer des librairies et d'uploader le code très facilement. L'installation de l'IDE se fait directement depuis la page du site. 
-Les librairies que nous avons utilisées sont les suivantes : 
+- **Intégration dans le jeu :**  
+  La vitesse du joueur dans le [jeu](https://github.com/AlexDesout/homeTrainerGame) dépend directement de la vitesse de pédalage
 
-Système Arduino RFID : 
+- **Intégration dans le dashboard :**  
+  La vitesse, le rythme cardiaque, la Sp02 et la température sont envoyées à [l'interface du dashboard](https://github.com/AlexDesout/homeTrainerDashboard) via Websocket
 
-* arduino/arduinoMqttClient
+À noter que l'envoi de données depuis Node-RED sur les différents sites fonctionne de la même manière :
 
-* knolleary/PubSubClient
+<img width="633" height="27" alt="wsLogin" src="https://github.com/user-attachments/assets/7233a52b-e5c9-4212-9d99-a5c4506c74fc" />
 
-* arduino/ArduinoBLE
+**Étape 1 :** La référence à la WebSocket est créée.
 
-* mbed-syundo0730/I2Cdev
+<img width="556" height="76" alt="wsOpen" src="https://github.com/user-attachments/assets/223db2b8-6830-42d1-9102-7ad6de3ec5c2" />
 
-* electroniccats/MPU6050
+**Étape 2 :** Ce qu'il se passe lorsque la connexion entre Node-RED et le site se fait.
 
-* miguelbalboa/MFRC522
+<img width="617" height="69" alt="wsMessage" src="https://github.com/user-attachments/assets/4512015b-2011-4bb0-90ce-f4dac10df808" />
 
-- Système Arduino SPO2 : 
+**Étape 3 :** Ce qu'il se passe lors de la réception de données via la WebSocket. C'est ici que se situe tout le traitement des données sur le ,site web
 
-* arduino/arduinoMqttClient
+---
 
-* knolleary/PubSubClient
+## 📸 Résultats
 
-* dfrobot/DFRobot_BloodOxygen_S
-
-Enfin, nous utilisons l'application mobile MicroBlue afin de nous connecter en bluetooth à notre carte Arduino, pour lui envoyer la position du joystick. L'application est gratuite et trouvable facilement sur l'Android Store.
-
-## Composants
-
-### Composants principaux 
-
-Les premiers composants essentiels de notre système sont les deux cartes Arduino R4 Wifi, qui permettent d’alimenter, gérer et de communiquer avec le Raspberry Pi grâce à sa fonction wifi.
-
-<img width="419" height="333" alt="arduino" src="https://github.com/user-attachments/assets/6845540b-e354-469c-8416-ffc449c108d3" />
-
-Evidemment, nous avions également un Raspberry Pi qui hébergeait notre jeu et notre système Node-RED, sous la forme d'un serveur local.
-
-<img width="256" height="256" alt="boitier-officiel-pour-raspberry-pi-4" src="https://github.com/user-attachments/assets/fbda5837-062b-4134-8d95-aa5b985517bf" />
-
-### Capteurs
-
-Le premier capteur que nous avons mis en place est le lecteur de puce [RFID-RC522](https://github.com/miguelbalboa/rfid). C’est un module RFID bon marché qui permet de lire et écrire des cartes ou badges 13,56 MHz. Il communique avec l’Arduino via SPI, consomme peu d’énergie et sert surtout pour des projets d’identification, contrôle d’accès ou détection sans contact. Dans notre cas, nous l’utiliserons à des fins d’identification.
-
-<img width="512" height="346" alt="capteur-rfid" src="https://github.com/user-attachments/assets/82d02e07-6ff0-43fc-acfc-b3f0d631adc7" />
-
-Nous avons ensuite le gyroscope [MPU6050](https://wiki.dfrobot.com/6_DOF_Sensor-MPU6050__SKU_SEN0142_). C’est un module combinant un accéléromètre 3 axes et un gyroscope 3 axes dans une seule puce. Il communique via I2C, mesure mouvements, inclinaisons et rotations, et est très utilisé pour des projets de stabilisation, robots, drones ou détection de gestes, grâce à sa petite taille et sa grande sensibilité. Il nous est d’ailleurs compliqué d’en tirer pour l’instant des résultats satisfaisants compte tenu de cette sensibilité.
-
-<img width="400" height="400" alt="gyroscope" src="https://github.com/user-attachments/assets/614d4d2e-79e5-4cfe-9cbb-fc69835dec0f" />
-
-Notre dernier capteur est l'oxymètre de pouls [MAX30102](https://www.dfrobot.com/product-2164.html). Il s'agit d'un capteur implémentant la technologie I2C, calculant la fréquence cardiaque et la concentration en oxygène dans le sang via un algorithme intégré, ce qui permet de récupérer très simplement ces informations. Sa facilité d'utilisation le rend le rend pratique pour des projets d’acquisition biomédicale, monitoring simple ou expérimentation pédagogique.
-⚠️ Important : ce capteur n’est pas un dispositif médical, il est simplement utilisé dans de petits projets personnels ou scolaires, à notre instar.
-
-<img width="400" height="400" alt="fermion-v20-pulse-oximeter-and-heart-rate-monitor-max30102-i2c-dfrobot-sen0344" src="https://github.com/user-attachments/assets/b3d88e15-ef53-450d-ae26-8894ea3d79c1" />
-
-### Autres composants
-
-2 grandes breadboards afin de faire tous les branchements entre capteurs et cartes Arduino.
-
-<img width="409" height="367" alt="breadboard" src="https://github.com/user-attachments/assets/f70a9c6b-fa9e-4402-b5f4-8c5719d64cb7" />
-
-Un smartphone permettant d'installer l'application
-
-## Circuits électriques
+![Gameplay](./images/result1.jpg)
+![Setup](./images/result2.jpg)
 
 ## Explications sur le code
 
