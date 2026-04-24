@@ -56,11 +56,34 @@ dfrobot/DFRobot_BloodOxygen_S
 Enfin, nous utilisons l'application mobile MicroBlue afin de nous connecter en bluetooth à notre carte Arduino, pour lui envoyer la position du joystick. L'application est gratuite et trouvable facilement sur l'Android Store.
 
 ## Composants
-Les composants nécessaires (parts required)
-incluant les ref des circuits (Grove DHT22, lecteur RFID, etc)
-la liste des autres composants comme les boutons, les résistances, les potentiomètres, etc.
-D'autres sections décrivant le fonctionnement du cœur de votre circuit. 
-Inclure les schémas électriques simplifiés (c.f. celui de l'exemple).
-Inclure un ou des screenshots du flow
-Explications sur le code : Ne détaillez que les parties du code que vous jugez vraiment primordiales. Ne passez pas trop de temps là-dessus. Un élève ISIS qui consulte votre travail et veut le ré-utiliser, devrait comprendre l'essentiel en regardant votre code source que vous joindrez au rapport.
-Pour les schéma électriques : https://wokwi.com/, https://app.cirkitdesigner.com/project
+
+### Composants principaux 
+
+Les premiers composants essentiels de notre système sont les deux cartes Arduino R4 Wifi, qui permettent d’alimenter, gérer et de communiquer avec le Raspberry Pi grâce à sa fonction wifi.
+
+<img width="419" height="333" alt="arduino" src="https://github.com/user-attachments/assets/6845540b-e354-469c-8416-ffc449c108d3" />
+
+Evidemment, nous avions également un Raspberry Pi qui hébergeait notre jeu et notre système Node-RED, sous la forme d'un serveur local.
+<img width="256" height="256" alt="boitier-officiel-pour-raspberry-pi-4" src="https://github.com/user-attachments/assets/fbda5837-062b-4134-8d95-aa5b985517bf" />
+
+### Capteurs
+
+Le premier capteur que nous avons mis en place est le lecteur de puce [RFID-RC522](https://github.com/miguelbalboa/rfid). C’est un module RFID bon marché qui permet de lire et écrire des cartes ou badges 13,56 MHz. Il communique avec l’Arduino via SPI, consomme peu d’énergie et sert surtout pour des projets d’identification, contrôle d’accès ou détection sans contact. Dans notre cas, nous l’utiliserons à des fins d’identification.
+
+<img width="512" height="346" alt="capteur-rfid" src="https://github.com/user-attachments/assets/82d02e07-6ff0-43fc-acfc-b3f0d631adc7" />
+
+Nous avons ensuite le gyroscope [MPU6050](https://wiki.dfrobot.com/6_DOF_Sensor-MPU6050__SKU_SEN0142_). C’est un module combinant un accéléromètre 3 axes et un gyroscope 3 axes dans une seule puce. Il communique via I2C, mesure mouvements, inclinaisons et rotations, et est très utilisé pour des projets de stabilisation, robots, drones ou détection de gestes, grâce à sa petite taille et sa grande sensibilité. Il nous est d’ailleurs compliqué d’en tirer pour l’instant des résultats satisfaisants compte tenu de cette sensibilité.
+
+<img width="400" height="400" alt="gyroscope" src="https://github.com/user-attachments/assets/614d4d2e-79e5-4cfe-9cbb-fc69835dec0f" />
+
+Notre dernier capteur est l'oxymètre de pouls [MAX30102](https://www.dfrobot.com/product-2164.html). Il s'agit d'un capteur implémentant la technologie I2C, calculant la fréquence cardiaque et la concentration en oxygène dans le sang via un algorithme intégré, ce qui permet de récupérer très simplement ces informations. Sa facilité d'utilisation le rend le rend pratique pour des projets d’acquisition biomédicale, monitoring simple ou expérimentation pédagogique.
+⚠️ Important : ce capteur n’est pas un dispositif médical, il est simplement utilisé dans de petits projets personnels ou scolaires, à notre instar.
+
+<img width="400" height="400" alt="fermion-v20-pulse-oximeter-and-heart-rate-monitor-max30102-i2c-dfrobot-sen0344" src="https://github.com/user-attachments/assets/b3d88e15-ef53-450d-ae26-8894ea3d79c1" />
+
+### Autres composants
+
+2 grandes breadboards afin de faire tous les branchements entre capteurs et cartes Arduino.
+
+<img width="409" height="367" alt="breadboard" src="https://github.com/user-attachments/assets/f70a9c6b-fa9e-4402-b5f4-8c5719d64cb7" />
+
