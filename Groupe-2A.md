@@ -2,7 +2,7 @@ Le travail réalisé par le sous-groupe A consistait à monter les capteurs util
 - Une première carte Arduino, fixé sur le dessus du guidon, auquel sont liés un capteur RFID et un gyroscope.
 - Une seconde carte Arduino, fixé en dessous du guidon, relié à un oxymètre de pouls sur le manche droit du guidon, prélevant le rythme cardiaque et la concentration en oxygène du sang.
 
-<img width="980" height="960" alt="IMG_7693" src="https://github.com/user-attachments/assets/58c9c5f3-7b7c-4d52-a90f-afaaa083049f" />
+<img width="1480" height="560" alt="IMG_7693" src="https://github.com/user-attachments/assets/58c9c5f3-7b7c-4d52-a90f-afaaa083049f" />
 
 ## Aperçu
 
