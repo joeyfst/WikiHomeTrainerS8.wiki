@@ -2,10 +2,10 @@
 
 ### Description globale
 
-Le projet **HomeTrainer** transforme un vélo classique en contrôleur de jeu interactif.  
-Les données générées par le pédalage (vitesse, cadence, etc.) sont récupérées par un microcontrôleur puis envoyées à une interface de jeu.
+Le projet **HomeTrainer** utilise un vélo comme contrôleur afin de diriger un personnage dans un jeu.  
+Les données récoltées lors du pédalage sur le vélo (vitesse, gyroscope) et l'utilisateur (fréquence cardiaque, spo2, température) sont récupérées par des microcontrôleurs puis envoyées à l'interface de jeu.
 
-L’utilisateur avance dans le jeu en pédalant et doit éviter des obstacles en temps réel, ce qui rend l’expérience immersive et ludique.
+L’utilisateur avance dans le jeu en pédalant et doit éviter des obstacles en temps réel, tout en amassant des points en récoltants des collectables.
 
 ---
 
