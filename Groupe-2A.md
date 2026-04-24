@@ -98,8 +98,8 @@ Circuit du système avec capteurs RFID et gyroscope :
 <img width="600" height="1000" alt="Circuit_1" src="https://github.com/user-attachments/assets/e0e35487-9b96-4b56-bf8c-6ae1b09dd3b4" />
 
 Circuit du système avec capteur SPO2 : 
-<img width="600" height="600" alt="Circuit_2" src="https://github.com/user-attachments/assets/1dfc1b73-e3a7-415b-9c4f-4714d93e0fb7" />
 
+<img width="600" height="600" alt="Circuit_2" src="https://github.com/user-attachments/assets/1dfc1b73-e3a7-415b-9c4f-4714d93e0fb7" />
 
 ## Explications sur le code
 
