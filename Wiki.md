@@ -20,9 +20,9 @@ L’utilisateur avance dans le jeu en pédalant et doit éviter des obstacles en
 
 ### 🧩 Architecture du système
 
-![Schéma global](./images/architecture.png)
+<img width="1920" height="1080" alt="global" src="https://github.com/user-attachments/assets/717b8d92-4fba-4237-a58c-bede7899a8d7" />
 
-> Vélo → Capteurs → Microcontrôleur → MQTT → Node-RED → Jeu (interface utilisateur)
+Vélo → Capteurs → Microcontrôleur → MQTT → Node-RED
 
 ---
 
