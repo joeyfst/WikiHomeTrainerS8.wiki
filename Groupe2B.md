@@ -102,6 +102,7 @@ La connexion fonctionne sous forme de **whitelist** :
 ### Intégration dans le jeu
 
 La vitesse du joueur dépend directement de la vitesse de pédalage.
+(À noter qu'il est possible d'alterner le type de maniement entre gyroscope et joystick)
 
 👉 https://github.com/AlexDesout/homeTrainerGame
 
