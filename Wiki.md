@@ -1,31 +1,3 @@
-# 🚴‍♂️ HomeTrainer
-
-![Aperçu du prototype](./images/preview.jpg)
-
-> **Description courte :**  
-> Le **HomeTrainer** est un système interactif qui utilise un vélo connecté pour contrôler un jeu vidéo en temps réel, où l’utilisateur doit pédaler et éviter des obstacles.
-
----
-
-## 📌 Project Overview
-
-### 🔍 Description globale
-
-Le projet **HomeTrainer** transforme un vélo classique en contrôleur de jeu interactif.  
-Les données générées par le pédalage (vitesse, cadence, etc.) sont récupérées par un microcontrôleur puis envoyées à une interface de jeu.
-
-L’utilisateur avance dans le jeu en pédalant et doit éviter des obstacles en temps réel, ce qui rend l’expérience immersive et ludique.
-
----
-
-### 🧩 Architecture du système
-
-<img width="720" height="480" alt="global" src="https://github.com/user-attachments/assets/717b8d92-4fba-4237-a58c-bede7899a8d7" />
-
-Vélo → Capteurs → Microcontrôleur → MQTT → Node-RED
-
----
-
 ## ⚙️ Prérequis
 
 Il est nécessaire d'avoir :
@@ -152,10 +124,3 @@ Le flow agit comme une passerelle de données entre les capteurs et les interfac
 - Ajouter un système de score et progression  
 
 ---
-
-## 📁 Ressources utiles
-
-- https://wokwi.com/  
-- https://app.cirkitdesigner.com/project  
-- https://nodered.org/  
-- https://mqtt.org/  
