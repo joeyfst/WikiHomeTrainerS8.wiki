@@ -34,16 +34,23 @@ Les librairies que nous avons utilisées sont les suivantes :
 - Système Arduino RFID : 
 
 arduino/arduinoMqttClient
+
 knolleary/PubSubClient
+
 arduino/ArduinoBLE
+
 mbed-syundo0730/I2Cdev
+
 electroniccats/MPU6050
+
 miguelbalboa/MFRC522
 
 - Système Arduino SPO2 : 
 
 arduino/arduinoMqttClient
+
 knolleary/PubSubClient
+
 dfrobot/DFRobot_BloodOxygen_S
 
 Enfin, nous utilisons l'application mobile MicroBlue afin de nous connecter en bluetooth à notre carte Arduino, pour lui envoyer la position du joystick. L'application est gratuite et trouvable facilement sur l'Android Store.
