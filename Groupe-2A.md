@@ -45,7 +45,7 @@ Système Arduino RFID :
 
 * miguelbalboa/MFRC522
 
-- Système Arduino SPO2 : 
+Système Arduino SPO2 : 
 
 * arduino/arduinoMqttClient
 
@@ -96,4 +96,116 @@ Un smartphone permettant d'installer l'application
 
 Les codes sources de nos circuits se trouvent dans le dossier /arduino de ce dépôt Github. 
 
-Pour les deux systèmes, le code consiste essentiellement à initialiser les capteurs et à envoyer les données via MQTT.  
+Pour les deux systèmes, le code consiste essentiellement à initialiser les capteurs et à envoyer les données via MQTT. Pour le système d'authentification, on vérifie que le capteur RFID reçoit une donnée : 
+
+```c++
+  if (!mqtt_client.connected()) {
+    connectToMQTTBroker();
+  }
+  mqtt_client.loop();
+
+  // A chaque loop on vérifie si une carte a été détectée
+  if (!cardDetected) {
+    String messageDeconnexion = "Aucun utilisateur connecté";
+    mqtt_client.publish(mqtt_rfid_info, messageDeconnexion.c_str());
+
+    while (!cardDetected) {
+      // Si détection d'une nouvelle carte, l'id est publiée et cardDetected devient vraie
+      if (mfrc522.PICC_IsNewCardPresent() && mfrc522.PICC_ReadCardSerial()) {
+        cardDetected = true;
+      }
+    }
+    mfrc522.PICC_DumpToSerial(&(mfrc522.uid));
+    unsigned long uid = getID();
+    if (uid != 0) {
+      String uidUser = (String)uid;
+      mqtt_client.publish(mqtt_rfid_info, uidUser.c_str());
+    }
+```
+
+Lorsque c'est le cas, le booléen `cardDetected` devient true, ce qui permet d'accéder à la collecte des données du gyroscope et du joystick : 
+
+```c++
+// ── Gyroscope toutes les 100ms ─────────────────────────────
+    if (now - lastPublishTime >= 100) {
+      lastPublishTime = now;
+
+      int16_t ax, ay, az, gx, gy, gz;
+      mpu.getMotion6(&ax, &ay, &az, &gx, &gy, &gz);
+
+      float dt = (now - lastGyroTime) / 1000.0;
+      lastGyroTime = now;
+
+      // Soustrait l'offset de calibration
+      float gxDeg = (gx - gyroOffsetX) / 131.0;
+      float gyDeg = (gy - gyroOffsetY) / 131.0;
+      float gzDeg = (gz - gyroOffsetZ) / 131.0;
+
+      angleX += gxDeg * dt;
+      angleY += gyDeg * dt;
+      angleZ += gzDeg * dt;
+
+      // Angle guidon : X centré sur 0 au démarrage → -30 à +30
+      float angleGuidon = constrain(angleX, -30, 30);
+
+      Serial.print("X: ");
+      Serial.print(angleX, 1);
+      Serial.print("° | Y: ");
+      Serial.print(angleY, 1);
+      Serial.print("° | Z: ");
+      Serial.print(angleZ, 1);
+      Serial.print("° | Guidon: ");
+      Serial.print(angleGuidon, 1);
+      Serial.println("°");
+
+      mqtt_client.publish(mqtt_gyroscope, String(angleGuidon, 1).c_str());
+    }
+
+    // listen for BLE peripherals to connect:
+    BLEDevice central = BLE.central();
+    // if a central is connected to peripheral:
+    if (central) {
+      Serial.print("Connected to central: ");
+      // print the central's MAC address:
+      Serial.println(central.address());
+      // while the central is still connected to peripheral:
+      if (central.connected()) {
+        // Get BLE message
+        BLEMessage msg = getBLEMessage();
+
+        // AC TODO : Your control logic below (c.f. technical documentation for Microblue)
+        if (msg.id == "t0") {
+          if (msg.value == "onboard") {
+            example = 1;
+          } else if (msg.value == "rgbtoggle") {
+            example = 2;
+          } else if (msg.value == "rgbpwm") {
+            example = 3;
+          } else if (msg.value == "drive") {
+            example = 4;
+          }
+        }
+        if (example == 1) {
+          // onboard_led(msg.id, msg.value);
+        } else if (example == 2) {
+          // rgb_toggle(msg.id, msg.value);
+        } else if (example == 3) {
+          // rgb_pwm(msg.id, msg.value);
+        } else if (example == 4) {
+          // joystick(msg.id, msg.value);
+        }
+      }
+    }
+```
+
+Si un callback est reçu par le programme, le booléen redevient faux, ce qui réinitialise notre loop : 
+```c++
+// Callback via Node-RED, comme la seule utilisation du callback est pour la carte RFID, l'utilisateur est déconnecté dès
+// qu'un signal est détecté
+void mqttCallback(char *topic, byte *payload, unsigned int length) {
+  Serial.println("Déconnexion en cours");
+  String messageDeconnexion = "Aucun utilisateur connecté";
+  mqtt_client.publish(mqtt_rfid_info, messageDeconnexion.c_str());
+  cardDetected = false;
+}
+```
