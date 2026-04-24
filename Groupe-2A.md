@@ -31,27 +31,27 @@ L’installation de Node-RED se fait à partir de ce lien : [installation de Nod
 Pour uploader notre code Arduino sur les cartes, nous utilisons l'[IDE Arduino](https://www.arduino.cc/en/software/) qui permet d'éditer du code, d'installer des librairies et d'uploader le code très facilement. L'installation de l'IDE se fait directement depuis la page du site. 
 Les librairies que nous avons utilisées sont les suivantes : 
 
-- Système Arduino RFID : 
+Système Arduino RFID : 
 
-arduino/arduinoMqttClient
+* arduino/arduinoMqttClient
 
-knolleary/PubSubClient
+* knolleary/PubSubClient
 
-arduino/ArduinoBLE
+* arduino/ArduinoBLE
 
-mbed-syundo0730/I2Cdev
+* mbed-syundo0730/I2Cdev
 
-electroniccats/MPU6050
+* electroniccats/MPU6050
 
-miguelbalboa/MFRC522
+* miguelbalboa/MFRC522
 
 - Système Arduino SPO2 : 
 
-arduino/arduinoMqttClient
+* arduino/arduinoMqttClient
 
-knolleary/PubSubClient
+* knolleary/PubSubClient
 
-dfrobot/DFRobot_BloodOxygen_S
+* dfrobot/DFRobot_BloodOxygen_S
 
 Enfin, nous utilisons l'application mobile MicroBlue afin de nous connecter en bluetooth à notre carte Arduino, pour lui envoyer la position du joystick. L'application est gratuite et trouvable facilement sur l'Android Store.
 
@@ -88,3 +88,12 @@ Notre dernier capteur est l'oxymètre de pouls [MAX30102](https://www.dfrobot.co
 
 <img width="409" height="367" alt="breadboard" src="https://github.com/user-attachments/assets/f70a9c6b-fa9e-4402-b5f4-8c5719d64cb7" />
 
+Un smartphone permettant d'installer l'application
+
+## Circuits électriques
+
+## Explications sur le code
+
+Les codes sources de nos circuits se trouvent dans le dossier /arduino de ce dépôt Github. 
+
+Pour les deux systèmes, le code consiste essentiellement à initialiser les capteurs et à envoyer les données via MQTT.  
