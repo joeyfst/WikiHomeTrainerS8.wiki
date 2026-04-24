@@ -18,6 +18,12 @@ Node-RED agit ensuite comme un hub central :
 
 ---
 
+## Prérequis
+
+- Node-RED : https://nodered.org/docs/getting-started/
+- MQTT Broker (Mosquitto) : https://mosquitto.org/download/
+- Arduino IDE : https://www.arduino.cc/en/software
+
 ## Architecture du système
 
 <img width="720" height="480" alt="global" src="https://github.com/user-attachments/assets/22b3972d-ee4a-4696-a2a0-ca523d394051" />
@@ -25,12 +31,6 @@ Node-RED agit ensuite comme un hub central :
 > Vélo → Bluetooth → BFREE → MQTT → Node-RED → WebSocket → Jeu & Dashboard
 
 ---
-
-## Prérequis
-
-- Node-RED : https://nodered.org/docs/getting-started/
-- MQTT Broker (Mosquitto) : https://mosquitto.org/download/
-- Arduino IDE : https://www.arduino.cc/en/software
 
 ## Logique générale
 
