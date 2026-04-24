@@ -82,12 +82,14 @@ Il est nécessaire d'avoir :
 
 ## 🔄 Node-RED Flow
 
-![Flow Node-RED](./images/node-red-flow.png)
 
-Le flow Node-RED permet de :
-- Recevoir les données MQTT envoyées par le microcontrôleur  
-- Traiter les informations (filtrage, mise à l’échelle)  
-- Envoyer les données au jeu en temps réel  
+<img width="600" height="550" alt="nodered" src="https://github.com/user-attachments/assets/6934eb00-7e27-4e93-89fc-4a74416f8b0f" />
+
+Le flow agit comme une passerelle de données entre les capteurs et les interfaces :
+
+* **Authentification (`login`)** : Gère les droits d'accès au système.
+* **Contrôle du jeu (`angle` & `speed`)** : Traduit les mouvements du vélo (inclinaison et pédalage) en commandes temps réel via **WebSockets**.
+* **Monitoring Santé (`bpm`, `spO2`, `temperature`)** : Centralise les données biométriques reçues en **MQTT** pour l'affichage sur le Dashboard.
 
 ---
 
