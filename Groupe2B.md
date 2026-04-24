@@ -144,6 +144,3 @@ Le dashboard
 <img width="720" height="480" alt="game" src="https://github.com/user-attachments/assets/b5183402-5987-4afc-b08d-ec0d1117f8ab" />
 
 Le jeu
-
-
----
