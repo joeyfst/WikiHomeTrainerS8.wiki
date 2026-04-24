@@ -34,8 +34,8 @@ L’utilisateur avance dans le jeu en pédalant et doit éviter des obstacles en
 #### Procédure d'installation
 
 1. **Branchements :** Reproduisez les branchements électroniques détaillés sur la page [Wiki groupe 2A](https://github.com/joeyfst/WikiHomeTrainerS8/wiki/Groupe-2A).
-2. **Arduino :** Copiez le code source Arduino (dans le repository) sur votre microcontrôleur.
-3. **Logiciel Bfree :** Installez et lancez l'application [Bfree](https://github.com/bfree-trainer/bfree) pour assurer la liaison Bluetooth entre le vélo et le système.Bien penser à mettre la valeur **_'homeTrainerCastres/groupe2B/speed'_** pour la valeur **publishMessage**
+2. **Arduino :** Copiez le code source Arduino (dans le repository) sur les microcontrôleurs.
+3. **Logiciel Bfree :** Installez et lancez l'application [Bfree](https://github.com/bfree-trainer/bfree) pour assurer la liaison Bluetooth entre le vélo et le système. Bien penser à mettre la valeur **_'homeTrainerCastres/groupe2B/speed'_** pour la valeur **publishMessage**
 4. **Backend :** - Importez le flux JSON (dans le repository) dans **Node-RED**.
    - Assurez-vous que votre broker [MQTT (Mosquitto)](https://randomnerdtutorials.com/how-to-install-mosquitto-broker-on-raspberry-pi/) est actif sur le Raspberry Pi et que [Node-RED est installé sur le Raspberry Pi](https://randomnerdtutorials.com/getting-started-node-red-raspberry-pi/).
 5. **Frontend :** Clonez les dépôts du [Dashboard](https://github.com/AlexDesout/homeTrainerDashboard) et du [Jeu](https://github.com/AlexDesout/homeTrainerGame) sur votre PC local.
