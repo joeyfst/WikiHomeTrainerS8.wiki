@@ -133,7 +133,7 @@ Le fonctionnement est identique pour tous les envois :
 
 ---
 
-## 📸 Résultats
+## Résultats
 
 <img width="839" height="477" alt="dashboard" src="https://github.com/user-attachments/assets/cc6081c2-f7a8-4a57-8ae3-90a236f30b23" />
 
